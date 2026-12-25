@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- 아이콘의 원본. 글자를 고친 뒤 `node scripts/brand.mjs` 를 돌리면 탭 아이콘과 앱 아이콘이 모두 바뀐다. -->
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../node_modules/@fontsource/young-serif/latin-400.css" />
+<style>
+  body {
+    position: relative;
+    width: 1024px;
+    height: 1024px;
+    margin: 0;
+    overflow: hidden;
+    /* 주머니 앞면의 천만 크게 쓴다. */
+    background: #4d6684 url("../../public/site/pocket-wide.webp") 62% 100% / 620% auto;
+  }
+  b {
+    position: absolute;
+    inset: 170px 190px 250px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #f1eee5;
+    box-shadow: 0 16px 34px rgb(10 20 34 / 0.38);
+    color: #1c2d45;
+    font: 400 560px/1 "Young Serif";
+  }
+  i {
+    position: absolute;
+    right: 190px;
+    bottom: 128px;
+    left: 190px;
+    height: 44px;
+    background: repeating-linear-gradient(90deg, #e5a044 0 136px, transparent 136px 254px);
+  }
+</style>
+<b>P</b>
+<i></i>

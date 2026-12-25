@@ -1,0 +1,32 @@
+.fabric {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  user-select: none;
+}
+.front {
+  clip-path: var(--rim-path);
+  pointer-events: none;
+}
+.label {
+  position: absolute;
+  top: var(--label-y);
+  left: var(--label-x);
+  display: block;
+  width: var(--label-width);
+  text-align: center;
+  transform: translate(-50%, -50%) rotate(var(--label-turn));
+  container-type: inline-size;
+  pointer-events: none;
+}
+.label span {
+  display: block;
+  color: var(--indigo);
+  font-family: var(--font-mark);
+  font-size: calc(155cqw / var(--length));
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}

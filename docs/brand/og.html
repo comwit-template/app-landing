@@ -1,0 +1,115 @@
+<!doctype html>
+<!-- 공유 이미지의 원본. 이름, 소개, 날짜를 고친 뒤 `node scripts/brand.mjs` 를 돌리면 public/og.png 가 된다. 사진 위의 자리는 scene.ts 에서 가져온다. -->
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/hahmlet/wght.css" />
+<link rel="stylesheet" href="../../node_modules/@fontsource/young-serif/latin-400.css" />
+<style>
+  @font-face {
+    font-family: "Pretendard";
+    font-weight: 45 920;
+    src: url("../../src/app/fonts/PretendardVariable.woff2");
+  }
+  :root {
+    /*scene*/
+  }
+  body {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    margin: 0;
+    overflow: hidden;
+    background: #587291;
+    color: #fff;
+    word-break: keep-all;
+  }
+  .world {
+    /* 주머니 입구를 위에서 392px 에 둔다. */
+    --h: 1000px;
+    position: absolute;
+    top: calc(392px - var(--rim) * var(--h));
+    left: calc(850px - var(--center) * var(--h) * 4 / 3);
+    width: calc(var(--h) * 4 / 3);
+    height: var(--h);
+  }
+  .world > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .world > img.front {
+    clip-path: var(--rim-path);
+  }
+  .phone {
+    position: absolute;
+    top: calc(var(--rim) * 100% - 316px);
+    left: calc(var(--center) * 100%);
+    width: 252px;
+    height: 640px;
+    margin-left: -154px;
+    padding: 0 20px;
+    border: 8px solid #10151d;
+    border-radius: 40px;
+    background: #fcfcfa;
+    box-shadow: 0 26px 44px -10px rgb(10 20 34 / 0.55);
+    color: #1c2d45;
+  }
+  .phone small {
+    display: block;
+    margin-top: 42px;
+    font: 500 14px "Pretendard";
+  }
+  .phone b {
+    display: block;
+    font: 500 38px/1.25 "Hahmlet Variable";
+    letter-spacing: -0.045em;
+  }
+  .phone p {
+    margin: 32px 0 14px;
+    font: 450 24px/1.45 "Hahmlet Variable";
+    letter-spacing: -0.03em;
+  }
+  .thread {
+    height: 3px;
+    background: repeating-linear-gradient(90deg, #d08a2e 0 9px, transparent 9px 13px);
+  }
+  .label {
+    position: absolute;
+    top: var(--label-y);
+    left: var(--label-x);
+    width: var(--label-width);
+    color: #1c2d45;
+    font: 400 calc(var(--h) * 0.0245) "Young Serif";
+    text-align: center;
+    white-space: nowrap;
+    transform: translate(-50%, -50%) rotate(var(--label-turn));
+  }
+  h1 {
+    position: absolute;
+    bottom: 104px;
+    left: 64px;
+    margin: 0;
+    font: 500 58px/1.28 "Hahmlet Variable";
+    letter-spacing: -0.035em;
+  }
+  .day {
+    position: absolute;
+    bottom: 58px;
+    left: 64px;
+    margin: 0;
+    font: 600 24px "Pretendard";
+  }
+</style>
+<div class="world">
+  <img src="../../public/site/pocket-wide.webp" alt="" />
+  <div class="phone">
+    <small>화요일</small>
+    <b>3월 2일</b>
+    <p>셔츠 단추를<br />다시 달았다.</p>
+    <div class="thread"></div>
+  </div>
+  <img src="../../public/site/pocket-wide.webp" alt="" class="front" />
+  <span class="label">Pocket Day</span>
+</div>
+<h1>하루를 한 줄로<br />주머니에 넣어 두세요</h1>
+<p class="day">3월 2일 화요일 출시</p>

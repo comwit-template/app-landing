@@ -1,0 +1,199 @@
+.title {
+  font-family: var(--font-letter);
+  font-size: clamp(30px, 4.2vw, 72px);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* 쓰는 때 */
+.moments {
+  padding: clamp(88px, 11vw, 176px) 0 clamp(80px, 10vw, 160px);
+  overflow: hidden;
+}
+.head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 max(20px, 5vw);
+}
+.arrows {
+  display: flex;
+  margin-right: -14px;
+}
+.arrows button {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  cursor: pointer;
+}
+.arrows button:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+.arrows svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 1.5;
+}
+.strip {
+  display: flex;
+  gap: clamp(10px, 1.1vw, 20px);
+  margin-top: clamp(28px, 4vw, 64px);
+  padding: 0 max(20px, 5vw) 8px;
+  overflow-x: auto;
+  scroll-padding-inline: max(20px, 5vw);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.strip::-webkit-scrollbar {
+  display: none;
+}
+.strip li {
+  flex: none;
+  width: clamp(250px, 72vw, 340px);
+  scroll-snap-align: start;
+}
+.moment {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--denim-pale);
+}
+.time {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 30px;
+}
+/* 사진 사이까지 이어지는 실 */
+.time::before {
+  content: '';
+  position: absolute;
+  top: -17px;
+  right: calc(clamp(10px, 1.1vw, 20px) * -1);
+  left: 0;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--thread) 0 13px, transparent 13px 19px);
+}
+.strip li:last-child .time::before {
+  right: 0;
+}
+.time time {
+  font-family: var(--font-mark);
+  font-size: 30px;
+  line-height: 1;
+}
+.time span {
+  color: var(--indigo-soft);
+  font-size: 16px;
+}
+.said {
+  margin-top: 12px;
+  font-family: var(--font-letter);
+  font-size: 20px;
+  font-weight: 450;
+  line-height: 1.5;
+  letter-spacing: -0.03em;
+}
+@media (min-width: 1024px) {
+  .strip li {
+    width: clamp(290px, 25.4vw, 460px);
+  }
+  .said {
+    font-size: clamp(20px, 1.6vw, 26px);
+  }
+}
+
+/* 계절 */
+.seasons {
+  background: var(--indigo);
+  color: var(--sheet);
+}
+.seasonsHead {
+  display: grid;
+  gap: 18px;
+  padding: clamp(80px, 9vw, 150px) max(20px, 5vw) clamp(36px, 5vw, 80px);
+}
+.seasonsHead p {
+  max-width: 26em;
+  font-size: clamp(16px, 1.25vw, 20px);
+  line-height: 1.7;
+}
+.four {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+.season {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--denim);
+}
+.four p {
+  padding: 16px 14px 34px 20px;
+  font-family: var(--font-letter);
+  font-size: 17px;
+  font-weight: 450;
+  line-height: 1.5;
+  letter-spacing: -0.03em;
+}
+.four span {
+  display: block;
+  color: var(--thread-light);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+@media (min-width: 1024px) {
+  .seasonsHead {
+    grid-template-columns: 1.7fr 1fr;
+    align-items: end;
+  }
+  .four {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .four p {
+    padding: 22px 24px 64px;
+    font-size: clamp(18px, 1.45vw, 24px);
+  }
+  .four li:first-child p {
+    padding-left: max(24px, 5vw);
+  }
+}
+
+/* 자주 묻는 것 */
+.faq {
+  display: grid;
+  gap: 30px;
+  padding: clamp(88px, 11vw, 176px) max(20px, 5vw);
+}
+.item {
+  border-color: #d3d9e0;
+}
+.item:first-child {
+  border-top: 1px solid #d3d9e0;
+}
+.question {
+  min-height: 72px;
+  align-items: center;
+  border-radius: 0;
+  color: var(--indigo);
+  font-size: clamp(17px, 1.4vw, 21px);
+  cursor: pointer;
+}
+.answer {
+  max-width: 38em;
+  padding-bottom: 28px;
+  color: var(--indigo);
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.75;
+}
+@media (min-width: 1024px) {
+  .faq {
+    grid-template-columns: 1fr 1.35fr;
+  }
+}

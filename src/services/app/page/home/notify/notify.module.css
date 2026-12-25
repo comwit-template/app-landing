@@ -1,0 +1,296 @@
+/* 주머니 입구가 이 구간의 아래에서 --tuck 만큼 위에 온다. 종이 끝은 입구 아래로 들어간다. */
+.notify {
+  --rim: var(--tall-rim);
+  --rim-path: var(--tall-rim-path);
+  --center: var(--tall-center);
+  --label-x: var(--tall-label-x);
+  --label-y: var(--tall-label-y);
+  --label-width: var(--tall-label-width);
+  --label-turn: var(--tall-label-turn);
+  --ratio: 0.5625;
+  --tuck: 230px;
+  --inner: 1080px;
+  --height: calc(var(--inner) + var(--tuck));
+  /* 사진이 구간을 다 덮는 높이 */
+  --photo-h: max(calc(var(--inner) / var(--rim)), calc(100vw / var(--ratio)));
+  position: relative;
+  height: var(--height);
+  /* hidden 이면 초점이 옮겨 갈 때 옆으로 밀린다. */
+  overflow: clip;
+  background: var(--denim);
+  color: #fff;
+}
+.world {
+  position: absolute;
+  top: calc(var(--inner) - var(--rim) * var(--photo-h));
+  left: 50%;
+  width: calc(var(--photo-h) * var(--ratio));
+  height: var(--photo-h);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.inner {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  gap: 40px;
+  padding: 92px 20px 0;
+}
+.words h2 {
+  margin-top: 14px;
+  font-family: var(--font-letter);
+  font-size: clamp(28px, 3.4vw, 60px);
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.035em;
+}
+.words > p:not(.day) {
+  margin-top: 10px;
+  font-size: clamp(16px, 1.25vw, 20px);
+  line-height: 1.7;
+}
+.day {
+  font-family: var(--font-mark);
+  font-size: clamp(104px, 15vw, 260px);
+  line-height: 0.8;
+  /* 이 글꼴의 3, 4, 5, 7, 9 는 줄 아래로 내려온다. */
+  padding-bottom: 0.24em;
+  letter-spacing: -0.04em;
+}
+.facts {
+  display: grid;
+  gap: 4px;
+  margin-top: 26px;
+  font-size: 16px;
+}
+.facts > div {
+  display: flex;
+  gap: 18px;
+}
+.facts dt {
+  width: 4.4em;
+}
+.facts dd {
+  font-weight: 700;
+}
+
+/* 종이 */
+.slip {
+  width: min(100%, 440px);
+  margin: 0 auto;
+  padding: 30px 24px 56px;
+  border-radius: 4px 4px 0 0;
+  background: var(--sheet);
+  box-shadow: 0 22px 40px -12px rgb(10 20 34 / 0.5);
+  color: var(--indigo);
+}
+.email > span,
+.devices legend {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+.email input {
+  height: 52px;
+  border-bottom: 2px solid var(--indigo);
+  border-radius: 0;
+  font-size: 19px;
+  outline: none;
+}
+.email input:focus {
+  border-color: var(--thread);
+}
+.email input[aria-invalid='true'] {
+  border-color: var(--alert);
+}
+.devices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 26px;
+}
+.devices legend {
+  margin-bottom: 10px;
+}
+.devices button {
+  min-height: 52px;
+  border: 1.5px solid #b9c2cd;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.devices button[aria-pressed='true'] {
+  border-color: var(--indigo);
+  background: var(--indigo);
+  color: #fff;
+}
+.agrees {
+  display: grid;
+  gap: 2px;
+  margin-top: 20px;
+}
+.agrees label {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  min-height: 44px;
+  padding: 10px 0;
+  font-size: 15px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.agrees button {
+  flex: none;
+  margin-top: 1px;
+}
+.agrees b {
+  margin-right: 5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.consent {
+  display: grid;
+  gap: 3px;
+  margin-top: 10px;
+  padding: 14px 0 0;
+  border-top: 1px solid #d3d9e0;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.consent div,
+.receipt div {
+  display: grid;
+  grid-template-columns: 5.2em 1fr;
+}
+.consent dt,
+.receipt dt {
+  color: var(--indigo-soft);
+}
+.small {
+  margin-top: 12px;
+  color: var(--indigo-soft);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.small a {
+  color: var(--indigo);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.error {
+  margin-top: 14px;
+  color: var(--alert);
+  font-size: 15px;
+  font-weight: 600;
+}
+.send {
+  width: 100%;
+  min-height: 58px;
+  margin-top: 18px;
+  border-radius: 10px;
+  background: var(--indigo);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.send:hover {
+  background: #14233a;
+}
+.quiet {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sent {
+  outline: none;
+}
+.done {
+  width: fit-content;
+  padding-bottom: 10px;
+  font-family: var(--font-letter);
+  font-size: 29px;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  background: repeating-linear-gradient(90deg, var(--thread) 0 11px, transparent 11px 16px) left bottom / 100% 3px no-repeat;
+}
+.done[data-fresh='true'] {
+  animation: thread 900ms ease-out;
+}
+@keyframes thread {
+  from {
+    background-size: 0 3px;
+  }
+}
+.receipt {
+  display: grid;
+  gap: 9px;
+  margin-top: 24px;
+  font-size: 16px;
+}
+.receipt dd {
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.manage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+.manage button {
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1.5px solid #b9c2cd;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.manage button:hover {
+  border-color: var(--indigo);
+}
+.closed {
+  padding: 24px 0;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .notify {
+    --rim: var(--wide-rim);
+    --rim-path: var(--wide-rim-path);
+    --center: var(--wide-center);
+    --label-x: var(--wide-label-x);
+    --label-y: var(--wide-label-y);
+    --label-width: var(--wide-label-width);
+    --label-turn: var(--wide-label-turn);
+    --ratio: 1.3333;
+    --tuck: 226px;
+    --inner: 860px;
+  }
+}
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .inner {
+    grid-template-columns: 1fr 440px;
+    align-items: end;
+    gap: 5vw;
+    min-height: 760px;
+    /* 종이가 주머니 가운데에 오게 오른쪽 여백을 잡는다. */
+    padding: 120px calc(50vw - (var(--center) - 0.5) * var(--photo-h) * var(--ratio) - 220px) 0 5vw;
+  }
+  .words {
+    align-self: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .done {
+    animation: none !important;
+  }
+}

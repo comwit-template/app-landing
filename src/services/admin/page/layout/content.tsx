@@ -1,39 +1,29 @@
 'use client'
 
-import { LayoutDashboardIcon, UserRoundCogIcon } from '@comwit/ui/icons'
+import { MailIcon, PencilIcon, UserRoundCogIcon } from '@comwit/ui/icons'
 
-import { BrandMark } from '@/lib/components/brand-mark'
 import { adminRoutes } from '@/lib/admin-routes'
 import { useAdminUser } from '@/services/admin/state/user'
 import { AdminShell, type AdminNavGroup } from '@/services/admin/_components'
 
-// TODO: Add real menu groups/items; group labels display uppercase in the sidebar.
-//   { label: 'Operations', items: [{ label, href, icon }, ...] }, { label: 'Settings', items: [...] }
 const navGroups: AdminNavGroup[] = [
   {
-    label: '운영',
+    label: '사이트',
     items: [
-      {
-        label: '대시보드',
-        href: adminRoutes.dashboard,
-        icon: LayoutDashboardIcon,
-      },
+      { label: '출시 알림 신청', href: adminRoutes.dashboard, icon: MailIcon },
+      { label: '내용 고치기', href: adminRoutes.site, icon: PencilIcon },
     ],
   },
   {
     label: '설정',
-    items: [
-      { label: '내 계정', href: adminRoutes.account, icon: UserRoundCogIcon },
-    ],
+    items: [{ label: '내 계정', href: adminRoutes.account, icon: UserRoundCogIcon }],
   },
 ]
 
 const adminBrand = (
-  <span className="flex items-center gap-1.5">
-    <BrandMark size={28} />
-    <span className="text-title-md leading-none font-bold text-foreground">
-      Admin
-    </span>
+  <span className="flex items-center gap-2 text-title-md leading-none font-bold text-foreground">
+    <span className="h-1.5 w-5 -rotate-6 rounded-full bg-thread" aria-hidden="true" />
+    사이트 관리
   </span>
 )
 

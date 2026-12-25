@@ -2,16 +2,43 @@
 @import "tw-animate-css";
 @import "./comwit-tokens.css";
 
-/* Project theme: override comwit-tokens.css L0 values here, without editing components.
+/* 사이트의 색. 다른 분위기로 만들 때 여기부터 바꾼다. 화면 파일은 고치지 않아도 된다. */
+:root {
+  /* 데님(사진과 같은 색), 옅은 데님, 짙은 남색 글씨, 옅은 글씨 */
+  --denim: #587291;
+  --denim-pale: #a9b8c8;
+  --indigo: #1c2d45;
+  --indigo-soft: #55647a;
+  /* 실밥. 글씨에는 쓰지 않고, 어두운 바탕의 글씨에는 밝은 쪽을 쓴다. */
+  --thread: #d08a2e;
+  --thread-light: #f0b665;
+  /* 바탕 종이와 앱 화면 */
+  --paper: #f3f5f6;
+  --sheet: #fcfcfa;
+  --alert: #b3261e;
 
-   :root {
-     --brand: #0b68ba;         Buttons, links, focus, and selection
-     --brand-strong: #08528f;  Hover
-     --radius-scale: 0.6;     Scale all radii
-   }
+  /* 단추와 관리자도 같은 색을 쓴다. */
+  --brand: #1c2d45;
+  --brand-foreground: #fcfcfa;
+  --brand-strong: #14233a;
+  --brand-ink: #2f4a6b;
+  --brand-surface: #e6ebf0;
+  --ring: #d08a2e;
+  --radius-scale: 0.7;
+}
 
-   Put global element rules (button, h1, etc.) in @layer base. Unlayered rules
-   override Tailwind utilities and silently alter press states, focus rings, and fonts. */
+@theme inline {
+  --color-denim: var(--denim);
+  --color-indigo: var(--indigo);
+  --color-indigo-soft: var(--indigo-soft);
+  --color-thread: var(--thread);
+  --color-thread-light: var(--thread-light);
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  /* 상표와 숫자는 영 세리프, 제목과 쓴 글은 함렛, 나머지는 프리텐다드. */
+  --font-mark: "Young Serif", "Hahmlet Variable", serif;
+  --font-letter: "Hahmlet Variable", "Nanum Myeongjo", serif;
+}
 
 @layer base {
   /* Always reserve the page scrollbar's space so layouts keep the same width whether or
@@ -20,6 +47,11 @@
      A layered !important beats the library's unlayered !important. */
   html {
     scrollbar-gutter: stable;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
   html body[data-scroll-locked] {
     margin-right: 0 !important;
