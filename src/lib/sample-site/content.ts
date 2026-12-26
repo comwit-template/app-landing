@@ -29,19 +29,19 @@ export const content: SiteContent = {
     android: { url: '', badge: null },
   },
   demo: {
-    question: '오늘, 뭐가 남았어요?',
-    placeholder: '한 줄만 적어 보세요',
+    question: '오늘은 어떤 하루였나요?',
+    placeholder: '눌러서 한 줄 써 보기',
     today: {
-      title: '오늘은 한 줄이면 돼요',
-      body: '휴대폰을 눌러 직접 써 보세요. 쓴 글은 이 브라우저에만 남아요.',
+      title: '하루 40자, 한 줄 일기 앱',
+      body: '여기서 쓴 일기는 이 브라우저에만 남아요. 한 주와 한 해에서 다시 읽어 보세요.',
     },
     week: {
       title: '일곱 줄이 모여 한 주',
-      body: '지난 이레를 한눈에 읽어요. 못 쓴 날은 빈 날로 둬요.',
+      body: '오늘까지 7일간의 일기를 한눈에 읽어요. 쓰지 않은 날에는 ‘기록 없음’이 보여요.',
     },
     year: {
       title: '한 땀씩, 한 해',
-      body: '쓴 날마다 실이 한 땀 지나가요. 아무 날이나 눌러 그날의 한 줄을 꺼내 보세요.',
+      body: '한 땀이 일기를 쓴 하루예요. 실밥을 누르면 그날의 한 줄을 다시 읽을 수 있어요.',
     },
     lines: [
       '버스에서 앉았다. 그걸로 됐다.',
@@ -85,7 +85,7 @@ export const content: SiteContent = {
   },
   seasons: {
     title: '계절마다 주머니에서 나온 것',
-    body: '일 년 뒤 같은 날이 오면 그때 쓴 한 줄이 먼저 보여요.',
+    body: '오늘의 일기 아래에서 지난해 같은 날에 쓴 한 줄을 다시 만나요.',
     items: [
       { month: '4월', line: '꽃잎이 주머니에 들어 있었다.', photo: season('spring') },
       { month: '7월', line: '모래는 털어도 자꾸 나온다.', photo: season('summer') },
@@ -95,30 +95,30 @@ export const content: SiteContent = {
   },
   faq: {
     items: [
-      { question: '하루에 한 줄만 쓸 수 있나요?', answer: '네, 마흔 자까지 써요. 쓴 글은 언제든 고칠 수 있어요.' },
-      { question: '못 쓴 날은 어떻게 되나요?', answer: '빈 날로 남아요. 며칠을 이어 썼는지 세지 않고, 쓰라고 재촉하는 알림도 보내지 않아요.' },
-      { question: '쓴 글은 어디에 저장되나요?', answer: '내 휴대폰 안에만 저장해요. 다른 사람이 볼 수 있는 화면은 없어요.' },
-      { question: '휴대폰을 바꾸면 어떻게 하나요?', answer: '쓴 글을 파일 하나로 내보낸 다음 새 휴대폰에서 불러와요.' },
-      { question: '얼마인가요?', answer: '무료예요. 광고도 넣지 않아요.' },
-      { question: '여기서 써 본 글도 앱에 들어가나요?', answer: '아니요. 여기서 쓴 글은 지금 보고 있는 브라우저에만 남아요. 휴대폰 화면의 ‘지우기’를 누르면 바로 사라져요.' },
+      { question: '하루에 한 줄만 쓸 수 있나요?', answer: '하루에 한 줄, 최대 40자까지 쓸 수 있어요. 쓴 글은 언제든 고칠 수 있어요.' },
+      { question: '못 쓴 날은 어떻게 되나요?', answer: '그날은 빈칸으로 남아요. 연속으로 쓴 날을 세거나 일기를 쓰라는 알림을 보내지 않아요.' },
+      { question: '앱에 쓴 일기는 어디에 보관하나요?', answer: '일기는 내 휴대폰에만 저장해요. 다른 사람에게 공개하지 않아요.' },
+      { question: '휴대폰을 바꾸면 어떻게 하나요?', answer: '기존 휴대폰에서 일기를 파일 하나로 내보내고 새 휴대폰에서 그 파일을 불러오면 돼요.' },
+      { question: '이용료나 광고가 있나요?', answer: '광고 없이 무료로 쓸 수 있어요.' },
+      { question: '여기서 쓴 일기도 앱에서 볼 수 있나요?', answer: '아니요. 이 브라우저에만 남고 앱으로 보내지 않아요. 오늘 쓴 글은 ‘오늘’ 탭에서 ‘지우기’를 눌러 삭제할 수 있어요.' },
     ],
   },
   notify: {
-    title: '나오는 날 알려 드릴게요',
-    note: '받는 주소를 메일로 한 번 보내 드려요.',
+    title: '출시 알림 신청',
+    note: '출시일에 앱 다운로드 링크를 이메일로 한 번 보내드립니다.',
     until: '2027-03-01',
     deleteAfter: '2027-04-30',
   },
   contact: { company: '포켓데이', email: 'hello@example.com', manager: '○○○' },
   share: {
     title: '포켓데이, 하루를 한 줄로',
-    description: '하루를 한 줄로 적어 주머니에 넣어 두는 일기 앱. 3월 2일에 나와요.',
+    description: '하루 40자, 한 줄 일기 앱. 설치 없이 오늘의 한 줄을 쓰고 한 주와 한 해의 기록을 살펴보세요.',
     image: { url: '/og.png', width: 1200, height: 630 },
   },
   sections: [
+    { kind: 'notify', on: true },
     { kind: 'moments', on: true },
     { kind: 'seasons', on: true },
     { kind: 'faq', on: true },
-    { kind: 'notify', on: true },
   ],
 }

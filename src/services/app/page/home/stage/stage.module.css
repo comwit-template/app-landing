@@ -24,7 +24,7 @@
   --photo-w: calc(var(--photo-h) * 9 / 16);
   --phone-w: min(calc(var(--photo-w) * 0.432), max(34.5svh, 250px));
   /* 주머니 입구가 처음과 끝에 놓이는 높이 */
-  --hem-from: 56svh;
+  --hem-from: 52svh;
   --phone-top: max(20svh, 124px);
   --peek-share: 0.425;
 
@@ -108,11 +108,12 @@
 .launch {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0 22px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
   margin-top: 8px;
-  font-size: 16px;
-  font-weight: 500;
+  font-size: clamp(13px, 3.8vw, 16px);
+  font-weight: 600;
   pointer-events: auto;
 }
 .launch ul {
@@ -123,10 +124,48 @@
   align-items: center;
   min-height: 48px;
   font-weight: 700;
+  padding: 0 22px;
+  border-radius: 10px;
+  background: var(--sheet);
+  color: var(--indigo);
+  font-size: 16px;
+  text-shadow: none;
+}
+.launch > a:hover {
   text-decoration: underline;
-  text-decoration-color: var(--thread-light);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 7px;
+  text-underline-offset: 4px;
+}
+.intro {
+  margin-bottom: 12px;
+  font-size: 19px;
+  font-weight: 600;
+}
+@media (aspect-ratio < 1/1) {
+  .intro {
+    position: absolute;
+    bottom: calc(100svh - max(20px, env(safe-area-inset-bottom)) - 15svh);
+    width: 100%;
+    margin: 0;
+    text-align: center;
+    font-size: 17px;
+  }
+}
+@media (aspect-ratio < 1/1) and (max-height: 740px) {
+  .view {
+    --hem-from: 47svh;
+  }
+  .intro {
+    position: static;
+    margin-bottom: 4px;
+    font-size: 14px;
+    text-align: left;
+  }
+  .launch {
+    gap: 8px;
+  }
+  .hero h1 {
+    font-size: 28px;
+  }
 }
 .step {
   top: 0;
@@ -274,6 +313,21 @@
   }
   .hero h1 {
     font-size: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (aspect-ratio < 1/1) {
+  .view {
+    --phone-top: 232px;
+  }
+  .stage {
+    min-height: 760px;
+  }
+  .intro {
+    display: none;
+  }
+  .launch {
+    gap: 6px;
+    margin-top: 4px;
   }
 }
 @media (prefers-reduced-motion: reduce) and (min-aspect-ratio: 1/1) {

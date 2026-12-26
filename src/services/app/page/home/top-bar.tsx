@@ -39,7 +39,7 @@ export function TopBar() {
           <StoreLinks className="max-sm:hidden" />
         ) : isOn(content, 'notify') ? (
           <Link href="#notify" className={styles.notify}>
-            {siteCopy.sections.notify} 받기
+            {siteCopy.sections.notify} 신청하기
           </Link>
         ) : null}
       </div>

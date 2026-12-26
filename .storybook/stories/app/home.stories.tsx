@@ -42,7 +42,7 @@ export const SignedUp: Story = {
   name: '출시 알림 신청',
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    const submit = await canvas.findByRole('button', { name: '출시 알림 받기' })
+    const submit = await canvas.findByRole('button', { name: '출시 알림 신청하기' })
     await userEvent.type(canvas.getByRole('textbox', { name: '이메일' }), 'hong@example.com')
     await userEvent.click(canvas.getByRole('button', { name: '아이폰' }))
     await userEvent.click(submit)

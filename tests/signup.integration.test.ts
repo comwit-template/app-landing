@@ -105,7 +105,7 @@ it('마감이 지나거나 구간을 끄면 받지 않는다', async () => {
   vi.setSystemTime(new Date('2027-03-01T14:59:00Z'))
   await signup.send({ ...input, device: 'android' }, token)
   vi.setSystemTime(new Date('2027-03-01T15:00:00Z'))
-  await expect(signup.send(input, token)).rejects.toThrow('끝났어요')
+  await expect(signup.send(input, token)).rejects.toThrow('마감했습니다')
   // 마감 뒤에도 확인하고 취소할 수는 있다.
   expect(await signup.find(token)).toMatchObject({ device: 'android' })
   await signup.withdraw(token)
@@ -116,7 +116,7 @@ it('마감이 지나거나 구간을 끄면 받지 않는다', async () => {
     ...content,
     sections: content.sections.map((item) => (item.kind === 'notify' ? { ...item, on: false } : item)),
   })
-  await expect(signup.send(input, null)).rejects.toThrow('받지 않아요')
+  await expect(signup.send(input, null)).rejects.toThrow('받지 않습니다')
 })
 
 it('지우기로 약속한 날이 지나면 사이트를 열 때 신청이 모두 사라진다', async () => {
@@ -134,7 +134,7 @@ it('잘못된 값과 한꺼번에 몰리는 장난 신청을 막는다', async (
     await expect(signup.send({ ...input, ...wrong } as SignupInput, null)).rejects.toThrow('다시 확인')
   const { token } = await signup.send(input, null)
   vi.spyOn(signupRepository, 'countSince').mockResolvedValue(1000)
-  await expect(signup.send({ ...input, email: 'lee@example.com' }, null)).rejects.toThrow('몰렸어요')
+  await expect(signup.send({ ...input, email: 'lee@example.com' }, null)).rejects.toThrow('신청이 많아')
   // 이미 신청한 사람은 그때도 고칠 수 있다.
   await signup.send({ ...input, marketing: true }, token)
 })

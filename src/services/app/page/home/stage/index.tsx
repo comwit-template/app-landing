@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useRef } from 'react'
 import { Fabric, PocketLabel, sceneVars } from '@/lib/components/pocket'
-import { dayLabel, isOn, openStores, siteCopy } from '@/lib/site'
+import { fullDayLabel, isOn, openStores, siteCopy, storeKinds } from '@/lib/site'
 import { StoreLinks, useContent } from '@/services/app/_components'
 import { useDiary } from '@/services/app/state/diary'
 import { Phone } from '../phone'
@@ -35,14 +35,18 @@ export function Stage({ today }: { today: string }) {
         </div>
         <div className={styles.words}>
           <div className={styles.hero} data-shown={!isMoving} inert={isMoving}>
+            <p className={styles.intro}>{demo.today.title}</p>
             <h1>{hero.title}</h1>
             <div className={styles.launch}>
               {openStores(content).length ? (
                 <StoreLinks />
               ) : (
                 <>
-                  <time dateTime={launch.date}>{dayLabel(launch.date)} 출시</time>
-                  {isOn(content, 'notify') ? <Link href="#notify">{siteCopy.sections.notify} 받기</Link> : null}
+                  <p>
+                    <time dateTime={launch.date}>{fullDayLabel(launch.date)} 출시</time>
+                    {' · '}{launch.price}{' · '}{storeKinds.map((kind) => siteCopy.stores[kind].device).join('·')}
+                  </p>
+                  {isOn(content, 'notify') ? <Link href="#notify">{siteCopy.sections.notify} 신청하기</Link> : null}
                 </>
               )}
             </div>

@@ -1,5 +1,6 @@
 import { action } from '@comwit/state'
 import { toast } from '@/lib/components/ui/toast'
+import { sampleSite } from '@/lib/site-mode'
 import { popup } from '@/lib/popup'
 import type { SignupInput } from '@/lib/site'
 import { signupApi } from '../../source'
@@ -70,7 +71,7 @@ export const writeActions = action<SignupActions>(({ state }) => {
         this.model.isEditing = false
       } catch (error) {
         this.model.error =
-          error instanceof Error ? error.message : '신청하지 못했어요. 다시 눌러 주세요.'
+          error instanceof Error ? error.message : '신청 정보를 저장하지 못했습니다. 다시 시도해 주세요.'
       } finally {
         this.model.isSending = false
       }
@@ -80,8 +81,10 @@ export const writeActions = action<SignupActions>(({ state }) => {
       const { token } = this.model
       if (!token) return
       const confirmed = await popup.confirm({
-        title: '신청을 취소할까요?',
-        description: '이메일을 바로 지워요. 다시 신청할 수도 있어요.',
+        title: '출시 알림 신청을 취소할까요?',
+        description: sampleSite
+          ? '이 브라우저에 저장한 이메일과 신청 정보를 즉시 삭제합니다.'
+          : '이메일과 신청 정보를 즉시 삭제합니다. 신청 기간에는 다시 신청할 수 있습니다.',
         confirmText: '취소하기',
         cancelText: '그대로 두기',
         destructive: true,
@@ -90,14 +93,14 @@ export const writeActions = action<SignupActions>(({ state }) => {
       try {
         await signupApi.withdraw(token)
       } catch {
-        toast.error('취소하지 못했어요. 잠시 뒤에 다시 눌러 주세요.')
+        toast.error('신청을 취소하지 못했습니다. 잠시 후 다시 시도해 주세요.')
         return
       }
       keepToken(null)
       this.model.token = null
       this.model.sent = null
       this.model.isEditing = false
-      toast.success('신청을 취소하고 이메일을 지웠어요.')
+      toast.success(sampleSite ? '이 브라우저에서 이메일과 신청 정보를 삭제했습니다.' : '출시 알림 신청을 취소하고 이메일을 삭제했습니다.')
     }
   }
   return new WriteActions()

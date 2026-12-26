@@ -16,16 +16,17 @@ export function SiteFooter() {
               개인정보 처리방침
             </Link>
           </li>
-          <li>
-            <a href={`mailto:${contact.email}`} className="inline-flex min-h-11 items-center hover:text-thread-light">
-              {contact.email}
-            </a>
-          </li>
+          {sampleSite ? null : (
+            <li>
+              <a href={`mailto:${contact.email}`} className="inline-flex min-h-11 items-center hover:text-thread-light">
+                {contact.email}
+              </a>
+            </li>
+          )}
         </ul>
       </div>
       <p className="mt-6 text-[14px] text-sheet/75">
         {contact.company}
-        {sampleSite ? <span className="ml-3">앱과 회사, 날짜는 견본이에요.</span> : null}
       </p>
     </footer>
   )

@@ -32,6 +32,9 @@ export function SignupForm({ sent }: { sent: SignupView | null }) {
   const [agreed, setAgreed] = useState(sent !== null)
   const [marketing, setMarketing] = useState(sent?.marketing ?? false)
   const [error, setError] = useState<{ field: PropertyKey; message: string } | null>(null)
+  const rows = sampleSite
+    ? [['저장 항목', '이메일 주소, 휴대폰 종류, 광고성 정보 수신 동의 여부'], ['이용 목적', '출시 알림 신청 체험'], [consent.until, '신청 취소 시까지']]
+    : [...consent.rows, [consent.until, fullDayLabel(notify.deleteAfter)]]
   const message = error?.message ?? signup.error
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -69,7 +72,7 @@ export function SignupForm({ sent }: { sent: SignupView | null }) {
         />
       </label>
       <fieldset className={styles.devices}>
-        <legend>쓰는 휴대폰</legend>
+        <legend>휴대폰 종류</legend>
         {storeKinds.map((kind, index) => (
           <Button
             key={kind}
@@ -110,7 +113,7 @@ export function SignupForm({ sent }: { sent: SignupView | null }) {
         </label>
       </div>
       <dl className={styles.consent}>
-        {[...consent.rows, [consent.until, fullDayLabel(notify.deleteAfter)]].map(([label, value]) => (
+        {rows.map(([label, value]) => (
           <div key={label}>
             <dt>{label}</dt>
             <dd>{value}</dd>
@@ -121,20 +124,19 @@ export function SignupForm({ sent }: { sent: SignupView | null }) {
         {consent.note}{' '}
         <Link href="/privacy">개인정보 처리방침</Link>
       </p>
+      {sampleSite ? <p className={styles.notice}>{consent.sample}</p> : null}
       {message ? (
         <p role="alert" className={styles.error}>
           {message}
         </p>
       ) : null}
       <Button type="submit" variant="plain" size="none" className={styles.send} disabled={signup.isSending}>
-        {signup.isSending ? '신청하는 중…' : sent ? '고친 내용으로 신청하기' : '출시 알림 받기'}
+        {signup.isSending ? '저장 중…' : sent ? '변경 내용 저장하기' : sampleSite ? '출시 알림 신청 체험하기' : '출시 알림 신청하기'}
       </Button>
       {sent ? (
         <Button variant="plain" size="none" className={styles.quiet} onClick={() => signup.actions.edit(false)}>
-          고치지 않고 닫기
+          수정 취소
         </Button>
-      ) : sampleSite ? (
-        <p className={styles.small}>견본이라 이 브라우저에만 남고 메일은 가지 않아요.</p>
       ) : null}
     </form>
   )

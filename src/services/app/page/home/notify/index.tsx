@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { Fabric, PocketLabel, sceneVars } from '@/lib/components/pocket'
-import { dayLabel, dayParts, openStores, siteCopy, storeKinds, today } from '@/lib/site'
+import { fullDayLabel, dayParts, openStores, siteCopy, storeKinds, today } from '@/lib/site'
 import { sampleSite } from '@/lib/site-mode'
 import { StoreLinks, useContent } from '@/services/app/_components'
 import { useSignup } from '@/services/app/state/signup'
@@ -51,15 +51,17 @@ export function NotifySection() {
       <div ref={inner} className={styles.inner}>
         <div className={styles.words}>
           <p className={styles.day}>
-            <time dateTime={launch.date} aria-label={dayLabel(launch.date)}>
+            <time dateTime={launch.date} aria-label={fullDayLabel(launch.date)}>
               {month}.{day}
             </time>
           </p>
           <h2>{notify.title}</h2>
-          {notify.note ? <p>{notify.note}</p> : null}
+          {sampleSite ? (
+            <p>출시 알림은 앱 다운로드 링크를 담은 이메일 한 통입니다. 여기서는 신청 과정만 체험할 수 있습니다.</p>
+          ) : isOpen && notify.note ? <p>{notify.note}</p> : null}
           <dl className={styles.facts}>
             <div>
-              <dt>나오는 곳</dt>
+              <dt>스토어</dt>
               <dd>
                 {isReleased ? (
                   <StoreLinks />
@@ -68,6 +70,12 @@ export function NotifySection() {
                 )}
               </dd>
             </div>
+            {!sampleSite && isOpen ? (
+              <div>
+                <dt>신청 마감</dt>
+                <dd>{fullDayLabel(notify.until)}</dd>
+              </div>
+            ) : null}
             <div>
               <dt>가격</dt>
               <dd>{launch.price}</dd>
@@ -80,7 +88,7 @@ export function NotifySection() {
           ) : isOpen ? (
             <SignupForm key={signup.isEditing ? 'edit' : 'new'} sent={signup.sent} />
           ) : (
-            <p className={styles.closed}>출시 알림 신청은 {dayLabel(notify.until)}까지 받았어요.</p>
+            <p className={styles.closed}>출시 알림 신청은 {fullDayLabel(notify.until)}에 마감했습니다.</p>
           )}
         </div>
       </div>

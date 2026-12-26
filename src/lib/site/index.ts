@@ -141,10 +141,10 @@ export type UploadType = z.infer<typeof uploadType>
 /** 출시 알림 신청. */
 export const signupSchema = z.object({
   email: z.string().trim().toLowerCase().min(1, '이메일을 적어 주세요.').max(120).pipe(z.email('이메일 주소를 다시 확인해 주세요.')),
-  device: z.enum(storeKinds, '쓰는 휴대폰을 골라 주세요.'),
+  device: z.enum(storeKinds, '휴대폰 종류를 선택해 주세요.'),
   /** 광고성 정보 수신. 고르지 않아도 신청할 수 있다. */
   marketing: z.boolean(),
-  agreed: z.literal(true, '개인정보 수집 동의가 필요해요.'),
+  agreed: z.literal(true, '만 14세 이상인지 확인하고 개인정보 수집·이용에 동의해 주세요.'),
 })
 export type SignupInput = z.infer<typeof signupSchema>
 /** 다시 열었을 때 보여 주는 신청. */
