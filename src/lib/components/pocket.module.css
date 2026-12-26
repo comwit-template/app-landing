@@ -19,11 +19,14 @@
   text-align: center;
   transform: translate(-50%, -50%) rotate(var(--label-turn));
   container-type: inline-size;
+  /* 글씨 사이로 상표의 올이 비친다. */
+  mix-blend-mode: multiply;
+  opacity: 0.94;
   pointer-events: none;
 }
 .label span {
   display: block;
-  color: var(--indigo);
+  color: var(--brand-ink);
   font-family: var(--font-mark);
   font-size: calc(155cqw / var(--length));
   line-height: 1;

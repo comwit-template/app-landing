@@ -26,7 +26,7 @@
   /* 주머니 입구가 처음과 끝에 놓이는 높이 */
   --hem-from: 56svh;
   --phone-top: max(20svh, 124px);
-  --peek-share: 0.4;
+  --peek-share: 0.425;
 
   --phone-h: calc(var(--phone-w) * 2.1);
   --peek: min(calc(var(--phone-h) * var(--peek-share)), calc(var(--hem-from) - 76px));
@@ -62,7 +62,7 @@
   left: calc(var(--center) * 100%);
   width: var(--phone-w);
   height: 40px;
-  background: linear-gradient(rgb(12 22 36 / 0), rgb(12 22 36 / 0.42) 45%);
+  background: linear-gradient(rgb(12 22 36 / 0), rgb(12 22 36 / 0.36) 45%);
   transform: translateX(-50%);
   pointer-events: none;
 }
@@ -77,6 +77,7 @@
   position: absolute;
   inset: 0 0 auto;
   height: 100svh;
+  text-shadow: 0 0 14px rgb(24 38 58 / 0.5);
   pointer-events: none;
 }
 .hero,
@@ -170,10 +171,11 @@
 }
 @media (max-aspect-ratio: 1/1) and (min-width: 700px) {
   .hero {
-    inset-inline: 5vw;
+    /* 주머니 옆 솔기 안쪽 */
+    inset-inline: calc(50% - 0.285 * var(--photo-w)) 0;
   }
   .hero h1 {
-    font-size: 52px;
+    font-size: 48px;
   }
   .step h2 {
     font-size: 38px;
@@ -193,7 +195,14 @@
     --label-y: var(--wide-label-y);
     --label-width: var(--wide-label-width);
     --label-turn: var(--wide-label-turn);
-    --photo-h: max(137svh, 993px, 75vw, calc((100lvh - var(--hem-from)) / (1 - var(--rim)) + 2px));
+    /* 마지막 값은 휴대폰이 다 올라와 사진이 내려왔을 때도 위쪽이 비지 않는 높이다. */
+    --photo-h: max(
+      137svh,
+      993px,
+      75vw,
+      calc((100lvh - var(--hem-from)) / (1 - var(--rim)) + 2px),
+      calc((var(--phone-top) + 1.953 * max(40svh, 290px)) / var(--rim) + 2px)
+    );
     --photo-w: calc(var(--photo-h) * 4 / 3);
     --phone-w: min(calc(var(--photo-w) * 0.219), max(40svh, 290px));
     --hem-from: 54svh;

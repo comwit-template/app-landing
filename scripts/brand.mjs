@@ -37,7 +37,7 @@ function shoot(name, width, height) {
   }
   return file
 }
-await sharp(shoot('og', 1200, 630)).extract({ left: 0, top: 0, width: 1200, height: 630 }).png({ compressionLevel: 9 }).toFile('public/og.png')
+await sharp(shoot('og', 1200, 630)).extract({ left: 0, top: 0, width: 1200, height: 630 }).png({ palette: true, quality: 92, effort: 10 }).toFile('public/og.png')
 const icon = shoot('icon', 1024, 1024)
 execFileSync(process.execPath, ['scripts/brand-icons.mjs', icon], { stdio: 'inherit' })
 console.log('공유 이미지를 만들었습니다.')

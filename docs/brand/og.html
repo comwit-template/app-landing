@@ -18,16 +18,16 @@
     height: 630px;
     margin: 0;
     overflow: hidden;
-    background: #587291;
+    background: #52667b;
     color: #fff;
     word-break: keep-all;
   }
   .world {
-    /* 주머니 입구를 위에서 392px 에 둔다. */
-    --h: 1000px;
+    /* 주머니 입구를 위에서 338px 에 둔다. */
+    --h: 1060px;
     position: absolute;
-    top: calc(392px - var(--rim) * var(--h));
-    left: calc(850px - var(--center) * var(--h) * 4 / 3);
+    top: calc(338px - var(--rim) * var(--h));
+    left: calc(872px - var(--center) * var(--h) * 4 / 3);
     width: calc(var(--h) * 4 / 3);
     height: var(--h);
   }
@@ -42,7 +42,7 @@
   }
   .phone {
     position: absolute;
-    top: calc(var(--rim) * 100% - 316px);
+    top: calc(var(--rim) * 100% - 282px);
     left: calc(var(--center) * 100%);
     width: 252px;
     height: 640px;
@@ -56,7 +56,7 @@
   }
   .phone small {
     display: block;
-    margin-top: 42px;
+    margin-top: 34px;
     font: 500 14px "Pretendard";
   }
   .phone b {
@@ -65,7 +65,7 @@
     letter-spacing: -0.045em;
   }
   .phone p {
-    margin: 32px 0 14px;
+    margin: 26px 0 14px;
     font: 450 24px/1.45 "Hahmlet Variable";
     letter-spacing: -0.03em;
   }
@@ -78,8 +78,9 @@
     top: var(--label-y);
     left: var(--label-x);
     width: var(--label-width);
-    color: #1c2d45;
-    font: 400 calc(var(--h) * 0.0245) "Young Serif";
+    color: #2f4a6b;
+    mix-blend-mode: multiply;
+    font: 400 calc(var(--h) * 0.031) "Young Serif";
     text-align: center;
     white-space: nowrap;
     transform: translate(-50%, -50%) rotate(var(--label-turn));
@@ -89,7 +90,7 @@
     bottom: 104px;
     left: 64px;
     margin: 0;
-    font: 500 58px/1.28 "Hahmlet Variable";
+    font: 500 55px/1.28 "Hahmlet Variable";
     letter-spacing: -0.035em;
   }
   .day {

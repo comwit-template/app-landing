@@ -27,7 +27,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#587291",
+  themeColor: "#52667b",
 };
 
 export const metadata: Metadata = rootMetadata(config.SITE_URL);

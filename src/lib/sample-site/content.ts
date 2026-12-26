@@ -87,7 +87,7 @@ export const content: SiteContent = {
     title: '계절마다 주머니에서 나온 것',
     body: '일 년 뒤 같은 날이 오면 그때 쓴 한 줄이 먼저 보여요.',
     items: [
-      { month: '4월', line: '꽃잎 한 장이 주머니에 들어 있었다.', photo: season('spring') },
+      { month: '4월', line: '꽃잎이 주머니에 들어 있었다.', photo: season('spring') },
       { month: '7월', line: '모래는 털어도 자꾸 나온다.', photo: season('summer') },
       { month: '10월', line: '은행잎을 하나 주워 넣었다.', photo: season('autumn') },
       { month: '1월', line: '손난로가 아직 조금 따뜻하다.', photo: season('winter') },
